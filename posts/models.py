@@ -3,6 +3,15 @@ from django.contrib.auth import get_user_model
 
 User = get_user_model()
 
+
+class Tag(models.Model):
+    name = models.CharField(max_length=50)  # Tag adı
+    created_at = models.DateTimeField(auto_now_add=True)  # Tag yaradılma vaxtı
+
+    def __str__(self):
+        return self.name
+
+
 class Author(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     profile_picture = models.ImageField()

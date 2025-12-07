@@ -1,6 +1,12 @@
 from django.shortcuts import render
 from django.db.models import Q 
-from .models import Category, Post, Author
+from .models import Category, Post, Author, Tag
+
+
+#yeni elave elediyimiz tag ucun 
+def tags_list(request):
+    tags = Tag.objects.all()  
+    return render(request, 'tags_list.html', {'tags': tags})
 
 def get_author(user):
     qs = Author.objects.filter(user=user)
